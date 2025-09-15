@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Basic icon styles as fallback */
+        .fas, .fa {
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-weight: normal;
+            display: inline-block;
+        }
+        .fa-clock::before { content: "🕒"; }
+        .fa-calendar::before { content: "📅"; }
+        .fa-rocket::before { content: "🚀"; }
+        .fa-globe::before { content: "🌐"; }
+        .fa-dna::before { content: "🧬"; }
+        .fa-mobile-alt::before { content: "📱"; }
+        .fa-peace::before { content: "☮️"; }
+        .fa-telescope::before { content: "🔭"; }
+        .fa-microscope::before { content: "🔬"; }
+        .fa-robot::before { content: "🤖"; }
+        .fa-chevron-left::before { content: "‹"; }
+        .fa-chevron-right::before { content: "›"; }
+        
+        /* Fallback font stack */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="timeline-header">
+            <h1 class="timeline-title">
+                <i class="fas fa-clock"></i>
+                Interactive Timeline
+            </h1>
+            <p class="timeline-subtitle">Explore key moments through time</p>
+            <div class="timeline-controls">
+                <button id="filterAll" class="filter-btn active">All</button>
+                <button id="filterTech" class="filter-btn" data-category="technology">Technology</button>
+                <button id="filterScience" class="filter-btn" data-category="science">Science</button>
+                <button id="filterHistory" class="filter-btn" data-category="history">History</button>
+            </div>
+        </header>
+
+        <div class="timeline-wrapper">
+            <div class="timeline-line"></div>
+            <div class="timeline-container" id="timelineContainer">
+                <!-- Timeline items will be dynamically generated -->
+            </div>
+        </div>
+
+        <div class="timeline-navigation">
+            <button id="prevBtn" class="nav-btn">
+                <i class="fas fa-chevron-left"></i>
+                Previous
+            </button>
+            <div class="timeline-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <button id="nextBtn" class="nav-btn">
+                Next
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
